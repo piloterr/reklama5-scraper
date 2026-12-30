@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/reklama5/search" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode 'query=https://reklama5.mk/Search?q=&cat=159'
+  --data-urlencode 'query=стан'

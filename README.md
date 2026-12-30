@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Reklama5 Scraper API by Piloterr – scrape Reklama5 data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=reklama5-scraper"><img src="images/banner.png" alt="Reklama5 Scraper API by Piloterr – scrape Reklama5 data as JSON" width="100%"></a>
 </p>
 
 # Reklama5 Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=reklama5-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Reklama5 Scraper API** lets you extract public data from Reklama5 as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Reklama5 Ad API** — Read one Reklama5 ad, including its price, location, date, description, images, and attributes.
-- **Reklama5 Search API** — List Reklama5 classifieds for a keyword or a search URL, with price, location, and the published date.
+- **Reklama5 Ad API** — Read one Reklama5.mk ad as JSON: title, price, location, date, description, photos, categories, attributes and seller name.
+- **Reklama5 Search API** — Search Reklama5.mk classifieds by keyword or search URL: title, price, location, category, date and image of each ad, with paging.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Reklama5 Ad API](#reklama5-ad-api) | `/v2/reklama5/ad` | 200 | Read one Reklama5 ad, including its price, location, date, description, images, and attributes. |
-| [Reklama5 Search API](#reklama5-search-api) | `/v2/reklama5/search` | 200 | List Reklama5 classifieds for a keyword or a search URL, with price, location, and the published date. |
+| [Reklama5 Ad API](#reklama5-ad-api) | `/v2/reklama5/ad` | 200 | Read one Reklama5.mk ad as JSON |
+| [Reklama5 Search API](#reklama5-search-api) | `/v2/reklama5/search` | 200 | Search Reklama5.mk classifieds by keyword or search URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=reklama5-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Reklama5 Ad API
 
-Read one Reklama5 ad, including its price, location, date, description, images, and attributes.
+Read one Reklama5.mk ad as JSON: title, price, location, date, description, photos, categories, attributes and seller name.
 
 `GET | POST https://api.piloterr.com/v2/reklama5/ad` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Reklama5 ad, including its price, location, date, description, images, 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Ad URL. |
+| `query` | string | ✅ | URL of an ad on reklama5.mk (`/AdDetails?ad=` followed by the ad number). |
 
 ### Python example
 
@@ -159,7 +159,7 @@ Example response from the API reference, abridged — real values depend on the 
     "Недвижности",
     "Станови"
   ],
-  "description": "Се издава наместен стан во Џевахир, Аеродром.\nПовршина 62 м2\nДневна со кујна, две спални, бања, поврзани со ходник.",
+  "description": "Се издава наместен стан во Џевахир, Аеродром.\nПовршина 62 м2\nДневна со кујна, две спални, бања, поврзани со ходник.\nСе наоѓа на 18 кат, и…",
   "seller_name": null,
   "price_display": "600 €"
 }
@@ -169,26 +169,26 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `category` | string |  |
-| `location` | string |  |
-| `posted_at` | string |  |
-| `attributes[]` | object[] |  |
+| `id` | string | Ad number. |
+| `url` | string | Ad URL. |
+| `name` | string | Ad title. |
+| `image` | string | First photo. |
+| `price` | integer | Price as a number. |
+| `images` | string[] | Photo links. |
+| `category` | string | Last category of the path. |
+| `location` | string | Place shown on the ad. |
+| `posted_at` | string | Publication date, YYYY-MM-DD. |
+| `attributes[]` | object[] | Features of the ad, each with name and value. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `categories` | string[] |  |
-| `description` | string |  |
-| `seller_name` | null |  |
-| `price_display` | string |  |
+| `categories` | string[] | Category path. |
+| `description` | string | Ad text. |
+| `seller_name` | null | Seller name shown on the ad. |
+| `price_display` | string | Price as written on the ad. |
 
 ## Reklama5 Search API
 
-List Reklama5 classifieds for a keyword or a search URL, with price, location, and the published date.
+Search Reklama5.mk classifieds by keyword or search URL: title, price, location, category, date and image of each ad, with paging.
 
 `GET | POST https://api.piloterr.com/v2/reklama5/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -196,7 +196,7 @@ List Reklama5 classifieds for a keyword or a search URL, with price, location, a
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a Reklama5 search URL. |
+| `query` | string | ✅ | A keyword, or a reklama5.mk search URL. A URL keeps its category, filters and page. |
 
 ### Python example
 
@@ -209,7 +209,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/reklama5/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://reklama5.mk/Search?q=&cat=159",
+        "query": "\u0441\u0442\u0430\u043d",
     },
     timeout=120,
 )
@@ -246,7 +246,7 @@ type Reklama5Search = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://reklama5.mk/Search?q=&cat=159",
+  "query": "\u0441\u0442\u0430\u043d",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/reklama5/search?${params}`, {
@@ -267,7 +267,7 @@ POST https://api.piloterr.com/v2/reklama5/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://reklama5.mk/Search?q=&cat=159"}
+{"query": "стан"}
 ```
 </details>
 
@@ -279,25 +279,38 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "5453748",
-      "url": "https://reklama5.mk/AdDetails?ad=5453748",
-      "name": "Трособен стан за изнајмување – Дебар Маало, Центар",
-      "image": "https://reklama5.mk/photos/big/ac992f3c-1358-4020-9b7e-70d2f73b32ce.jpg",
-      "price": 700,
-      "category": "Станови",
-      "location": "Скопје Центар / Скопје",
-      "promoted": true,
-      "posted_at": "2026-12-18",
-      "description": "🏙 Трособен стан за изнајмување – Дебар Маало, Центар 📍 Веднаш до О...",
-      "price_display": "700 €"
+      "id": "5721369",
+      "url": "https://reklama5.mk/AdDetails?ad=5721369",
+      "name": "Статичен велосипед",
+      "image": "https://reklama5.mk/photos/big/71c4ede3-4d0d-4ace-9fff-c6e742b19433.jpg",
+      "price": 3000,
+      "category": "Фитнес / Вежбање / Справи / Опрема / Собни велосипеди",
+      "location": "Кисела Вода / Скопје",
+      "promoted": false,
+      "posted_at": "2026-12-28",
+      "description": "Се продава статичен велосипед ( собен точак ) во добра состојба.",
+      "price_display": "3.000 МКД"
+    },
+    {
+      "id": "5940383",
+      "url": "https://reklama5.mk/AdDetails?ad=5940383",
+      "name": "Velosiped",
+      "image": "https://reklama5.mk/photos/big/36b03db1-af75-44c9-bb76-8a44e746f32d.jpg",
+      "price": null,
+      "category": "Останато",
+      "location": "Карпош / Скопје",
+      "promoted": false,
+      "posted_at": "2026-12-28",
+      "description": "Se prodava velosiped DOOK 26\" Bukvalno kako nov",
+      "price_display": "По Договор"
     }
   ],
   "pagination": {
-    "next": "https://reklama5.mk/Search?q=&cat=159&page=2",
+    "next": "https://reklama5.mk/Search?q=%d0%b2%d0%b5%d0%bb%d0%be%d1%81%d0%b8%d0%bf%d0%b5%d0%b4&page=2",
     "page": 1,
-    "per_page": 43,
+    "per_page": 40,
     "total_pages": null,
-    "total_results": 41928
+    "total_results": 2664
   }
 }
 ```
@@ -306,7 +319,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Ads of the page: id, name, url, price, price_display, location, posted_at, image, category, description and promoted. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -318,7 +331,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].posted_at` | string |  |
 | `results[].description` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages (null) and next (URL of the following page). |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -352,7 +365,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Reklama5 plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Reklama5 plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=reklama5-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -368,7 +381,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/reklama5/ad` **200**, `/v2/reklama5/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/reklama5/ad` **200**, `/v2/reklama5/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=reklama5-scraper) for plans.
 
 ### What data does the Reklama5 API return?
 
@@ -396,31 +409,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=reklama5-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=reklama5-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=reklama5-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=reklama5-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Reklama5 is a trademark of its respective owner. This repository is not affiliated with or endorsed by Reklama5. Examples are released under the MIT license.</sub>

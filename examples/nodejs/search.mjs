@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node search.mjs
 
 const params = new URLSearchParams({
-  "query": "https://reklama5.mk/Search?q=&cat=159",
+  "query": "\u0441\u0442\u0430\u043d",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/reklama5/search?${params}`, {
